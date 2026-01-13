@@ -25,7 +25,7 @@ header {visibility: hidden;}
 
 /* Main Title */
 .main-title {
-    color: white;
+    color: #ffffff !important;
     font-size: 2rem;
     font-weight: 700;
     text-align: left;
@@ -139,7 +139,7 @@ div[data-testid="column"]:first-child > div[data-testid="stVerticalBlock"] > div
 
 /* Controls Container - style the Streamlit container */
 div[data-testid="column"]:last-child > div[data-testid="stVerticalBlock"] > div[data-testid="element-container"]:first-child div[data-testid="stVerticalBlock"] {
-    background: white;
+    background: linear-gradient(135deg, #1a4d6d 0%, #0f3854 100%);
     border-radius: 12px;
     padding: 2rem;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
@@ -152,21 +152,29 @@ div[data-testid="column"]:last-child > div[data-testid="stVerticalBlock"] > div[
 .control-header {
     font-size: 1.5rem;
     font-weight: 600;
-    color: #1e293b;
+    color: #ffffff !important;
     margin-bottom: 1.5rem;
     border-bottom: 3px solid #1a4d6d;
     padding-bottom: 0.5rem;
+}
+
+h2.control-header {
+    color: #ffffff !important;
 }
 
 /* Input Labels */
 .input-label {
     font-size: 0.9rem;
     font-weight: 600;
-    color: #cbd5e1;
+    color: #ffffff !important;
     margin-bottom: 0.3rem;
     margin-top: 1rem;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+}
+
+p.input-label {
+    color: #ffffff !important;
 }
 
 /* Streamlit selectbox styling */
@@ -226,7 +234,7 @@ button[kind="primary"]:active {
 /* Divider */
 .divider {
     height: 2px;
-    background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
     margin: 1.5rem 0;
 }
 
@@ -234,22 +242,26 @@ button[kind="primary"]:active {
 .description-header {
     font-size: 1.1rem;
     font-weight: 600;
-    color: #1e293b;
+    color: #ffffff !important;
     margin-bottom: 0.75rem;
+}
+
+h3.description-header {
+    color: #ffffff !important;
 }
 
 /* Description Box */
 .description-box {
-    background: #f8fafc;
-    border-left: 4px solid #1a4d6d;
+    background: rgba(255, 255, 255, 0.1);
+    border-left: 4px solid #ffffff;
     border-radius: 6px;
     padding: 1.25rem;
-    color: #475569;
+    color: #e2e8f0;
     font-size: 0.95rem;
     line-height: 1.6;
     flex-grow: 1;
     overflow-y: auto;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 /* Scrollbar styling for description box */
@@ -258,17 +270,17 @@ button[kind="primary"]:active {
 }
 
 .description-box::-webkit-scrollbar-track {
-    background: #e2e8f0;
+    background: rgba(255, 255, 255, 0.1);
     border-radius: 3px;
 }
 
 .description-box::-webkit-scrollbar-thumb {
-    background: #1a4d6d;
+    background: #ffffff;
     border-radius: 3px;
 }
 
 .description-box::-webkit-scrollbar-thumb:hover {
-    background: #0f3854;
+    background: #e2e8f0;
 }
 
 /* Responsive adjustments */
