@@ -1,0 +1,283 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Main container */
+.stApp {
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Remove default Streamlit padding */
+.block-container {
+    padding-top: 1rem !important;
+    padding-bottom: 0.5rem !important;
+    max-width: 100% !important;
+}
+
+/* Hide Streamlit branding */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+header {visibility: hidden;}
+
+/* Main Title */
+.main-title {
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: left;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Feeder Label */
+.feeder-label {
+    color: #e2e8f0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Top spacer */
+.top-spacer {
+    height: 0.75rem;
+}
+
+/* Style the feeder selectbox */
+div[data-testid="stVerticalBlock"] > div[data-testid="element-container"]:nth-child(3) div[data-baseweb="select"] > div {
+    background: white !important;
+    border-radius: 8px !important;
+    border: 2px solid #e2e8f0 !important;
+    transition: all 0.3s ease !important;
+}
+
+div[data-testid="stVerticalBlock"] > div[data-testid="element-container"]:nth-child(3) div[data-baseweb="select"] > div:hover {
+    border-color: #1a4d6d !important;
+}
+
+div[data-testid="stVerticalBlock"] > div[data-testid="element-container"]:nth-child(3) div[data-baseweb="select"] > div:focus-within {
+    border-color: #1a4d6d !important;
+    box-shadow: 0 0 0 3px rgba(26, 77, 109, 0.1) !important;
+}
+
+/* Iframe Container - style the left column */
+div[data-testid="column"]:first-child > div[data-testid="stVerticalBlock"] > div[data-testid="element-container"]:first-child {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    height: 78vh;
+    overflow: hidden;
+}
+
+div[data-testid="column"]:first-child > div[data-testid="stVerticalBlock"] > div[data-testid="element-container"]:first-child > div {
+    height: 100%;
+}
+
+/* Placeholder styling */
+.placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: #94a3b8;
+    text-align: center;
+}
+
+.placeholder h2 {
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+    color: #64748b;
+}
+
+.placeholder p {
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+/* Error placeholder styling */
+.error-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+    padding: 2rem;
+}
+
+.error-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.error-placeholder h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #dc2626;
+    margin-bottom: 1rem;
+}
+
+.error-placeholder p {
+    font-size: 1.1rem;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+.error-placeholder strong {
+    color: #475569;
+    font-weight: 600;
+}
+
+/* Controls Container - style the Streamlit container */
+div[data-testid="column"]:last-child > div[data-testid="stVerticalBlock"] > div[data-testid="element-container"]:first-child div[data-testid="stVerticalBlock"] {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    height: 78vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Control Header */
+.control-header {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid #1a4d6d;
+    padding-bottom: 0.5rem;
+}
+
+/* Input Labels */
+.input-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 0.3rem;
+    margin-top: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Streamlit selectbox styling */
+div[data-baseweb="select"] {
+    margin-bottom: 1rem;
+}
+
+div[data-baseweb="select"] > div {
+    border-radius: 8px !important;
+    border: 2px solid #e2e8f0 !important;
+    transition: all 0.3s ease !important;
+}
+
+div[data-baseweb="select"] > div:hover {
+    border-color: #1a4d6d !important;
+}
+
+div[data-baseweb="select"] > div:focus-within {
+    border-color: #1a4d6d !important;
+    box-shadow: 0 0 0 3px rgba(26, 77, 109, 0.1) !important;
+}
+
+/* Slider styling */
+div[data-testid="stSlider"] {
+    padding-top: 0.5rem;
+    padding-bottom: 1rem;
+}
+
+div[data-testid="stSlider"] > div > div > div {
+    background: #1a4d6d !important;
+}
+
+/* Button styling */
+button[kind="primary"] {
+    background: #1a4d6d !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 0.75rem 1.5rem !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    letter-spacing: 0.3px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+    transition: all 0.2s ease !important;
+    margin-top: 0.5rem !important;
+}
+
+button[kind="primary"]:hover {
+    background: #0f3854 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+button[kind="primary"]:active {
+    transform: translateY(0) !important;
+}
+
+/* Divider */
+.divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+    margin: 1.5rem 0;
+}
+
+/* Description Header */
+.description-header {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.75rem;
+}
+
+/* Description Box */
+.description-box {
+    background: #f8fafc;
+    border-left: 4px solid #1a4d6d;
+    border-radius: 6px;
+    padding: 1.25rem;
+    color: #475569;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    flex-grow: 1;
+    overflow-y: auto;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Scrollbar styling for description box */
+.description-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+.description-box::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 3px;
+}
+
+.description-box::-webkit-scrollbar-thumb {
+    background: #1a4d6d;
+    border-radius: 3px;
+}
+
+.description-box::-webkit-scrollbar-thumb:hover {
+    background: #0f3854;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .control-header {
+        font-size: 1.3rem;
+    }
+    
+    .description-box {
+        font-size: 0.9rem;
+    }
+}

@@ -30,9 +30,9 @@ st.markdown('<div class="top-spacer"></div>', unsafe_allow_html=True)
 
 # Initialize session state
 if 'current_html' not in st.session_state:
-    st.session_state.current_html = None
+    st.session_state.current_html = "unfused_laterals_800k.html"
 if 'description' not in st.session_state:
-    st.session_state.description = "Select your optimization parameters and click 'Run Optimization' to view results."
+    st.session_state.description = "Displaying unfused laterals optimization with $800k budget. This analysis identifies potential lateral connections that could improve network efficiency."
 if 'analysis_type' not in st.session_state:
     st.session_state.analysis_type = "Identify Unfused Laterals"
 if 'budget' not in st.session_state:
@@ -43,21 +43,31 @@ col1, col2 = st.columns([2, 1])
 
 # Left column - Iframe display
 with col1:
-    st.markdown('<div class="iframe-container">', unsafe_allow_html=True)
-    
-    if st.session_state.current_html:
-        # Display the HTML file in an iframe
-        with open(st.session_state.current_html, 'r') as f:
-            html_content = f.read()
-        st.components.v1.html(html_content, height=680, scrolling=True)
-    else:
-        # Placeholder when no file is selected
-        st.markdown('''
-            <div class="placeholder">
-            </div>
-        ''', unsafe_allow_html=True)
-    
-    st.markdown('</div>', unsafe_allow_html=True)
+    iframe_container = st.container()
+    with iframe_container:
+        if st.session_state.current_html:
+            # Check if the file actually exists
+            if os.path.exists(st.session_state.current_html):
+                # Display the HTML file in an iframe
+                with open(st.session_state.current_html, 'r') as f:
+                    html_content = f.read()
+                st.components.v1.html(html_content, height=680, scrolling=True)
+            else:
+                # Display error message if file not found
+                st.markdown(f'''
+                    <div class="error-placeholder">
+                        <div class="error-icon">⚠️</div>
+                        <h2>File Not Found</h2>
+                        <p>The file <strong>{st.session_state.current_html}</strong> could not be found.</p>
+                        <p>Please ensure the HTML files are in the same directory as this script.</p>
+                    </div>
+                ''', unsafe_allow_html=True)
+        else:
+            # Placeholder when no file is selected
+            st.markdown('''
+                <div class="placeholder">
+                </div>
+            ''', unsafe_allow_html=True)
 
 # Right column - Controls
 with col2:
@@ -122,13 +132,10 @@ with col2:
             if file_key in file_mapping:
                 html_file, description = file_mapping[file_key]
                 
-                # Check if file exists, otherwise use placeholder
-                if os.path.exists(html_file):
-                    st.session_state.current_html = html_file
-                    st.session_state.description = description
-                else:
-                    st.session_state.current_html = None
-                    st.session_state.description = f"⚠️ File not found: {html_file}\n\nPlease ensure the HTML files are in the same directory as this script."
+                # Always set current_html and description, even if file doesn't exist
+                # The left column will handle the error display
+                st.session_state.current_html = html_file
+                st.session_state.description = description
         
         st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
         

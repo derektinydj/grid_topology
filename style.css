@@ -65,14 +65,18 @@ div[data-testid="stVerticalBlock"] > div[data-testid="element-container"]:nth-ch
     box-shadow: 0 0 0 3px rgba(26, 77, 109, 0.1) !important;
 }
 
-/* Iframe Container */
-.iframe-container {
+/* Iframe Container - style the left column */
+div[data-testid="column"]:first-child > div[data-testid="stVerticalBlock"] > div[data-testid="element-container"]:first-child {
     background: white;
     border-radius: 12px;
     padding: 1.5rem;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     height: 78vh;
     overflow: hidden;
+}
+
+div[data-testid="column"]:first-child > div[data-testid="stVerticalBlock"] > div[data-testid="element-container"]:first-child > div {
+    height: 100%;
 }
 
 /* Placeholder styling */
@@ -96,6 +100,41 @@ div[data-testid="stVerticalBlock"] > div[data-testid="element-container"]:nth-ch
 .placeholder p {
     font-size: 1.1rem;
     font-weight: 400;
+}
+
+/* Error placeholder styling */
+.error-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+    padding: 2rem;
+}
+
+.error-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.error-placeholder h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #dc2626;
+    margin-bottom: 1rem;
+}
+
+.error-placeholder p {
+    font-size: 1.1rem;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+.error-placeholder strong {
+    color: #475569;
+    font-weight: 600;
 }
 
 /* Controls Container - style the Streamlit container */
