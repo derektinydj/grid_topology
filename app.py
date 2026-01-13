@@ -32,7 +32,11 @@ st.markdown('<div class="top-spacer"></div>', unsafe_allow_html=True)
 if 'current_html' not in st.session_state:
     st.session_state.current_html = None
 if 'description' not in st.session_state:
-    st.session_state.description = "Select your optimization parameters and click 'Optimize' to view results."
+    st.session_state.description = "Select your optimization parameters and click 'Run Optimization' to view results."
+if 'analysis_type' not in st.session_state:
+    st.session_state.analysis_type = "Identify Unfused Laterals"
+if 'budget' not in st.session_state:
+    st.session_state.budget = "800k"
 
 # Create two columns with 2:1 ratio
 col1, col2 = st.columns([2, 1])
@@ -65,8 +69,11 @@ with col2:
         analysis_type = st.selectbox(
             "Analysis Type",
             ["Identify Unfused Laterals", "Identify ATR Loops", "Identify All"],
-            label_visibility="collapsed"
+            index=["Identify Unfused Laterals", "Identify ATR Loops", "Identify All"].index(st.session_state.analysis_type),
+            label_visibility="collapsed",
+            key="analysis_selector"
         )
+        st.session_state.analysis_type = analysis_type
         
         # Budget slider
         st.markdown('<p class="input-label">Budget ($)</p>', unsafe_allow_html=True)
@@ -76,18 +83,19 @@ with col2:
         budget_index = st.select_slider(
             "Budget",
             options=range(len(budget_options)),
+            value=budget_options.index(st.session_state.budget),
             format_func=lambda x: budget_options[x],
-            label_visibility="collapsed"
+            label_visibility="collapsed",
+            key="budget_slider"
         )
         
         budget = budget_options[budget_index]
+        st.session_state.budget = budget
         
         st.markdown('<br>', unsafe_allow_html=True)
         
         # Optimize button
-        optimize_clicked = st.button("Run Optimization", use_container_width=True, type="primary")
-        
-        if optimize_clicked:
+        if st.button("Run Optimization", use_container_width=True, type="primary", key="optimize_button"):
             # Map selections to file names
             file_mapping = {
                 ("Identify Unfused Laterals", "800k"): ("unfused_laterals_800k.html", 
@@ -110,7 +118,7 @@ with col2:
                     "Displaying comprehensive analysis with $2.0M budget. Complete network optimization showing all identified improvements.")
             }
             
-            file_key = (analysis_type, budget)
+            file_key = (st.session_state.analysis_type, st.session_state.budget)
             if file_key in file_mapping:
                 html_file, description = file_mapping[file_key]
                 
@@ -121,8 +129,6 @@ with col2:
                 else:
                     st.session_state.current_html = None
                     st.session_state.description = f"⚠️ File not found: {html_file}\n\nPlease ensure the HTML files are in the same directory as this script."
-            
-            st.rerun()
         
         st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
         
